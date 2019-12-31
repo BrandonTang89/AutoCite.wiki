@@ -3,14 +3,14 @@
 
 AutoCite is a python application that enables one to automatically create citations for websites in either APA or Chicago formats. With AutoCite, one can focus less on citations and more on actually writing a paper.
 
-For a quick start, just head over to [Autocite.zapto.org](autocite.zapto.org) to try it out :)
+For a quick start, just head over to [Autocite.zapto.org](http://autocite.zapto.org) to try it out :)
 
 ## Distributions
 There are 4 main ways to use AutoCite
 1. AutoCite Command Line [AutoCite_CLI.py]
 2. AutoCite Graphical User Interface [AutoCite_GUI.py / AutoCite_Win_xxxxxx.exe / AutoCite_Linux_xxxxxx]
 3. AutoCite Private Server [AutoCite_Web]
-4. AutoCite on AWS [[Autocite.zapto.org](autocite.zapto.org) / AutoCite_lambda]
+4. AutoCite on AWS [[Autocite.zapto.org](http://autocite.zapto.org) / AutoCite_lambda]
 
 ## AutoCite Command Line
 AutoCite Command Line is a python application with just the bare essentials. 
