@@ -8,7 +8,7 @@ For a quick start, just head over to [Autocite.zapto.org](http://autocite.zapto.
 ## Distributions
 There are 4 main ways to use AutoCite
 1. AutoCite Command Line [AutoCite_CLI.py]
-2. AutoCite Graphical User Interface [AutoCite_GUI.py / AutoCite_Win_xxxxxx.exe / AutoCite_Linux_xxxxxx]
+2. AutoCite Graphical User Interface [AutoCite_GUI.pyw / AutoCite_Win_xxxxxx.exe / AutoCite_Linux_xxxxxx]
 3. AutoCite Private Server [AutoCite_Web]
 4. AutoCite on AWS [[Autocite.zapto.org](http://autocite.zapto.org) / AutoCite_lambda]
 
