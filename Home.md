@@ -80,3 +80,42 @@ chmod +x run_deployment_server.sh
 ## AutoCite on AWS
 
 AutoCite on AWS is the primary way that most people will have access to AutoCite. Static site hosting on AWS Simple Storage Service (S3) and AWS CloudFront caching is used to serve the webpage. AWS lambda is use for the main citation work. AWS RDS is used as a cache for the citations to reduce latency and reduce AWS lambda requests.
+
+![Flow Chart for Autocite on AWS](https://github.com/BrandonTang89/AutoCite/blob/master/AutoCite_lambda/AutoCite%20on%20AWS%20Flowchart.png?raw=true)
+
+Autocite on AWS can be broken down into 2 different sections, 
+1. Retrieving the static website HTML document of the site
+2. Creating the citations upon the "generate citations" button being clicked
+
+### Retrieving the static website HTML document of the site
+When the user sends a get request to autocite.zapto.org or autocite.info.tm, the request will be rerouted to "https://d2chtxlgatshjb.cloudfront.net/", this is the domain of the cloudfront distribution of the S3 bucket configured to for static website hosting. From there, a cached version of the HTML document will be served to the user.
+
+Cloudfront is used for 2 main reasons
+1. Transport layer security (TLS) by securing the communication with an SSL certificate
+2. Reduced latency as the HTML document is cached at edge servers by AWS
+
+### Creating the citations upon the "generate citations" button being clicked
+#### Cache Check
+When the generate citations is clicked, the entire batch of citations are sent via a post request to AWS API Gateway which sends a trigger to AWS lambda to connect to the database to check for cached citations.
+
+The database is organised as such
+<pre>
+database
+|
+--- autocite_cache (schema)
+     |
+     --- Records (table)
+          |
+          | --- hash
+          | --- citation
+</pre>
+Where "hash" is formed by performing a SHA1 hash on a concatenated string of the raw URL and the citation format (APA or Chicago). This is done to ensure that both the URL and format are used to define a unique citation. Furthermore, the hashing of any input to the SQL query helps to protect against SQL injection attacks.
+
+Citation is a column that stores the citation of the URL and citation format used to form the hash. It is stored without the date accessed in the case of a Chicago formatted citation. This is because the citation may be retrieved at a different date than it is cached. 
+
+#### Citing Un-Cached Citations
+Citations that were not found in cached are sent to another AWS Lambda function to be cited asynchronously. A separate lambda request is sent for each citation. This greatly increases the speed of the citations being made as they are done in parallel.
+
+#### Updating Cache with New Citations
+When all the citations have arrived for the user, they are displayed to the user in the output box. In the background, a cache update request is sent. Sending a separate request for cache update as opposed to doing it in the lambda function to create new citations improves speed as only one connection to the database is need for the update. Furthermore, this ensures that the database is not overflowed with connections, preventing a denial of service attack.
+
