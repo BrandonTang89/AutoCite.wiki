@@ -60,7 +60,7 @@ Use this if you are a system admin or something
 1. Python 3.7+
 2. Beautiful Soup 4 (Python Module)
 3. Python Date Utility (Python Module)
-4. Flash (Python Module)
+4. Flask (Python Module)
 5. Gunicorn3 (Linux Package)
 
 #### Installation (for Debian based Linux distributions)
